@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mercado en Línea</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+
+
+<header>
+
+  <h2>🥬 Mercado en Línea</h2>
+
+  <nav>
+
+    <button class="active" data-target="clientes">Clientes</button>
+
+    <button data-target="frecuentes">Compras frecuentes</button>
+
+    <button data-target="comerciantes">Comerciantes</button>
+
+  </nav>
+
+</header>
+
+
+
+<main>
+
+
+
+<!-- SEGMENTO 1 -->
+
+<section id="clientes" class="screen active">
+
+  <h1>¡Bienvenido al mercado!</h1>
+
+  <p>¿Qué deseas comprar hoy?</p>
+
+
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>🍎 Frutas</h3>
+
+      <p>Manzana, plátano, naranja y más.</p>
+
+      <button onclick="mostrar('frutas')">Ver productos</button>
+
+    </div>
+
+
+
+    <div class="card">
+
+      <h3>🥕 Verduras</h3>
+
+      <p>Tomate, zanahoria, cebolla y más.</p>
+
+      <button onclick="mostrar('verduras')">Ver productos</button>
+
+    </div>
+
+
+
+    <div class="card">
+
+      <h3>🥩 Carnes</h3>
+
+      <p>Pollo, carne y pescado.</p>
+
+      <button onclick="mostrar('carnes')">Ver productos</button>
+
+    </div>
+
+
+
+    <div class="card">
+
+      <h3>🛒 Abarrotes</h3>
+
+      <p>Arroz, azúcar, aceite y más.</p>
+
+      <button onclick="mostrar('abarrotes')">Ver productos</button>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2>🎤 Asistente de compras por voz</h2>
+
+    <p id="respuestaVoz">Dime qué necesitas comprar.</p>
+
+    <button onclick="pedidoVoz()">Grabar pedido</button>
+
+    <input id="pedido" placeholder="O escribe tu pedido aquí">
+
+    <button onclick="enviarPedido()">Enviar pedido</button>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2>Seguimiento de pedidos</h2>
+
+    <p id="estadoPedido">No tienes pedidos recientes.</p>
+
+    <button onclick="seguimiento()">Consultar pedido</button>
+
+  </div>
+
+</section>
+
+
+
+<!-- SEGMENTO 2 -->
+
+<section id="frecuentes" class="screen">
+
+  <h1>Mis compras frecuentes</h1>
+
+  <p>Organiza tus compras y ahorra tiempo.</p>
+
+
+
+  <div class="card">
+
+    <h2>📋 Mi lista semanal</h2>
+
+    <div id="lista">
+
+      <p>🍗 Pollo - S/ 12.00</p>
+
+      <p>🥕 Zanahoria - S/ 3.00</p>
+
+      <p>🍅 Tomate - S/ 4.00</p>
+
+      <p>🍚 Arroz - S/ 5.00</p>
+
+    </div>
+
+    <button onclick="repetirCompra()">Repetir compra</button>
+
+  </div>
+
+
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h2>Comparar precios</h2>
+
+      <p>Tomate - Puesto A: S/ 4.00</p>
+
+      <p>Tomate - Puesto B: S/ 3.50</p>
+
+      <p>Tomate - Puesto C: S/ 4.20</p>
+
+      <button onclick="comparar()">Comparar productos</button>
+
+      <p id="comparacion"></p>
+
+    </div>
+
+
+
+    <div class="card">
+
+      <h2>🤖 Recomendación inteligente</h2>
+
+      <p id="recomendacion">
+
+        Puedes revisar alternativas para ahorrar en tu compra.
+
+      </p>
+
+      <button onclick="recomendar()">Ver recomendación</button>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2>🚚 Entrega de compra</h2>
+
+
+
+    <label>Selecciona el método:</label>
+
+    <select id="entrega">
+
+      <option>Delivery</option>
+
+      <option>Recojo en el mercado</option>
+
+    </select>
+
+
+
+    <label>Horario:</label>
+
+    <input type="time" id="horario">
+
+
+
+    <h3>Total: S/ 24.00</h3>
+
+    <button onclick="confirmarCompra()">Confirmar pedido</button>
+
+    <p id="confirmacion"></p>
+
+  </div>
+
+</section>
+
+
+
+<!-- SEGMENTO 3 -->
+
+<section id="comerciantes" class="screen">
+
+  <h1>Panel del comerciante</h1>
+
+  <p>Administra tus pedidos, precios e inventario.</p>
+
+
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h2>📦 Pedidos pendientes</h2>
+
+      <h1 id="cantidadPedidos">5</h1>
+
+      <p>Pedidos por preparar.</p>
+
+      <button onclick="verPedidos()">Ver pedidos</button>
+
+      <p id="detallePedidos"></p>
+
+    </div>
+
+
+
+    <div class="card">
+
+      <h2>📊 Inventario</h2>
+
+      <p>Tomate: 10 kg</p>
+
+      <p>Pollo: 15 kg</p>
+
+      <p>Zanahoria: 8 kg</p>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2>Actualizar productos</h2>
+
+
+
+    <label>Producto:</label>
+
+    <input type="text" id="producto" placeholder="Nombre del producto">
+
+
+
+    <label>Precio (S/):</label>
+
+    <input type="number" id="precio" placeholder="Precio">
+
+
+
+    <label>Stock disponible:</label>
+
+    <input type="number" id="stock" placeholder="Cantidad">
+
+
+
+    <button onclick="actualizarProducto()">Guardar cambios</button>
+
+
+
+    <p id="resultadoProducto"></p>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2>🤖 Predicción inteligente de inventario</h2>
+
+    <p id="prediccion">
+
+      Analiza las ventas y revisa las recomendaciones.
+
+    </p>
+
+    <button onclick="predecirInventario()">
+
+      Analizar inventario
+
+    </button>
+
+  </div>
+
+</section>
+
+
+
+</main>
+
+
+
+<footer>
+
+  Mercado en Línea - Plataforma de compras digitales
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
